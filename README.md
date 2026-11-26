@@ -27,6 +27,10 @@ and none of them is in effect.
 - [Copyright and Takedowns](policies/copyright.md)
 - [Moderation and Appeals](policies/moderation-and-appeals.md)
 
+## Working on OpenBLRQ
+
+Looking for collaborators: see [collaborate.md](collaborate.md).
+
 ## Security
 
 To report a vulnerability, see [security/SECURITY.md](security/SECURITY.md).
