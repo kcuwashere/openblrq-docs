@@ -4,8 +4,8 @@ If you find a vulnerability in OpenBLRQ, in the client, our servers, the SDK, or
 creator code, please tell us privately first. Don't open a public issue, and don't post it anywhere
 until we've had a chance to fix it.
 
-Email: security contact to be published before launch. Until then, open a private security advisory on
-[openblrq-sdk](https://github.com/kcuwashere/openblrq-sdk/security/advisories/new).
+Email security@blrq.io. If you'd rather use GitHub, open a private security advisory on
+[openblrq-sdk](https://github.com/kcuwashere/openblrq-sdk/security/advisories/new) instead.
 
 Please include what you found, how to reproduce it, and what you think the impact is. A minimal proof
 of concept helps more than a long write-up.
