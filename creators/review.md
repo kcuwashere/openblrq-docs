@@ -9,8 +9,8 @@ is no fast lane that skips this, whatever your history on the platform.
    capabilities you asked for, decode and re-encode every asset, scan text and images, and run your
    experience with test players for a few minutes while measuring what it uses. If something fails
    here you'll hear back without waiting for a person, with the check that failed.
-2. Staff review. A reviewer looks at the results and what changed since your last version, reads your
-   reasons for any raised limits, and plays it. For your first release, and for any release that asks
+2. Staff review. A reviewer looks at the results and what changed since your last version, and plays
+   it. For your first release, and for any release that asks
    for something new, a second reviewer has to agree.
 3. Decision. Approved versions are signed by us and become playable. If we reject a version or ask for
    changes, we say what and why.
@@ -23,7 +23,7 @@ is no fast lane that skips this, whatever your history on the platform.
   platform.
 - The content follows the [Community Standards](../policies/community-standards.md) and the
   [Content and Code Policy](../policies/content-and-code-policy.md).
-- Requested limits are justified.
+- Your client components stay close to the requirements you state in `[client]`.
 
 ## How long it takes
 

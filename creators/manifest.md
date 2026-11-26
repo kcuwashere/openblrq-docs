@@ -43,9 +43,9 @@ default = ["key:Space", "pad:South"]
 kind = "axis"
 default = ["keys:WASD", "pad:LeftStick"]
 
-[limits.server_memory]
-value = 134217728
-reason = "The level is a 512x512 voxel grid held in memory."
+[client]
+memory_mib = 48
+fuel_per_frame = 30000000
 ```
 
 ## Components
@@ -60,10 +60,15 @@ only the server needs.
 Client components never see raw keys. They see the actions you declare here, and players can rebind
 them. `Esc` and the controller's menu button always open the OpenBLRQ menu and can't be bound.
 
-## Limits
+## Client requirements
 
-Ask for more than the default only when you need it, and say why in `reason`. Reviewers read it.
-Defaults and maximums are on [the limits page](capabilities-and-limits.md).
+`[client]` says what your client components need on the player's device: memory per component in MiB
+(at most 128) and work per frame (at most 80 000 000). Leave it out to use the defaults. Players whose
+settings allow less are told before they join. Review checks that your components stay close to what
+you state here.
+
+Server budgets aren't set in the manifest. They're a setting in the creator dashboard, paid for as
+your instances run. Defaults and ceilings for both are on [the limits page](capabilities-and-limits.md).
 
 ## Files
 

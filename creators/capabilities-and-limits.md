@@ -30,20 +30,62 @@ error at runtime.
 
 ## Budgets
 
-| | Server component | Client component |
+Each limit has a default and a ceiling. On the server, you choose the budget for your experience
+anywhere between the two, and pay for what your instances use. On the player's side, each player
+chooses what client components may use on their device.
+
+| | Server component (default, ceiling) | Client component (default, ceiling) |
 |---|---|---|
-| Memory | 64 MiB (up to 256 MiB on request) | 32 MiB (up to 128 MiB) |
-| CPU per tick or frame | about 50 M instructions (up to 200 M) | about 20 M (up to 80 M) |
-| Time per call | 8 ms | 4 ms |
-| Entities | 20 000 | 5 000 local |
-| Messages per player per second | 60 each way | 60 to the server |
+| Memory | 64 MiB, 256 MiB | 32 MiB, 128 MiB |
+| CPU per call | about 50 M instructions, 200 M | about 20 M per frame, 80 M |
+| Time per call | 8 ms, 16 ms | 4 ms, 8 ms |
+| Entities | 20 000, 100 000 | 5 000 local, 20 000 |
+| Messages per player per second | 60 each way, extra ones are dropped | 60 to the server |
 | Message size | 16 KiB | 16 KiB |
-| Storage | 10 MiB and 10 000 keys (up to 1 GiB) | none |
-| Log lines per second | 200 | 50 |
+| Storage | 10 MiB and 10 000 keys, 1 GiB | none |
+| Log lines per second | 200, each up to 1 KiB | 50 |
+| Text field values | 1 KiB | |
 | Component file size | 32 MiB | 16 MiB |
 
-CPU is measured by instruction count, not time, so the same input costs the same everywhere. Calls into
-the engine count too, and expensive ones (ray casts, for example) count for more.
+CPU is measured by instruction count, not time, so the same input costs the same everywhere. On the
+server the budget applies to each call into your component: `tick`, each `timer-fired`, and each player
+event get their own. Calls into the engine count too, and expensive ones (ray casts, for example) count
+for more. The time limit can't go past 16 ms on the server because every player in the instance waits
+for the tick.
+
+With `physics`, an instance can have 5 000 bodies and 20 000 colliders, at most 16 on one body, and
+make 1 000 ray casts per tick. Collider sizes and ray lengths are limited to 1 000 m. Convex hulls made
+from a model (`shape.hull`) aren't available yet and return `invalid-argument`. Bodies you make fixed
+count as level geometry: characters stand on them, and players' clients know about them, so movement
+stays smooth.
+
+## Paying for server time
+
+Your experience's server budget is a setting in the creator dashboard. It doesn't need review, and
+changes apply to instances started afterwards. Instances start as players arrive and stop a minute
+after the last one leaves, up to the number of instances and the daily spending limit you set.
+
+You pay in Premium for what your instances use: CPU (counted in instructions, as above), memory (your
+memory budget for as long as an instance runs) and storage. Every creator gets a free allowance each
+month, shared by all your experiences, which covers building, testing and a few small public
+instances. It's always used before your Premium. Prices and the size of the allowance will be
+published before creators can go live.
+
+If your allowance is used up and your hosting balance runs out, the balance can go below zero for up to
+24 hours, so a busy evening doesn't take your game offline. It can go down to 5% of what you've spent
+on hosting over the last 30 days, so the limit grows with your experiences.
+If you've never paid for hosting, there's no overdraft yet. When the 24 hours are up or the limit is
+reached, no new instances start, and players already in a game are never removed because of billing.
+
+While you owe Premium, your free allowance still works, including a new month's allowance. You can't
+go into overdraft again until a top-up brings your balance back to zero.
+
+## What players' devices allow
+
+Each release states the memory and CPU per frame its client components need, in the manifest's
+`[client]` section. If a player's settings allow less, they're told before joining and can join anyway or change their
+settings. If your client component then goes over their limits, it's unloaded for that player. Those
+cases never count against your experience.
 
 ## When a budget runs out
 
