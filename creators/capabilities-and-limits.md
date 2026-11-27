@@ -10,8 +10,12 @@ Always available: logging, time, entities and declared components, the player li
 per-experience IDs and display names), kicking, the message channel to your client components, and
 timers.
 
-On request in the manifest: `physics` (bodies, colliders, forces, ray casts) and `storage` (a
-key-value store shared by all instances of your experience).
+On request in the manifest: `physics` (bodies, colliders, forces, ray casts) and `storage`: one
+key-value store shared by all instances of your experience, and one per player. Reads are immediate,
+writes are saved within 5 seconds, and each value has a version so instances can avoid overwriting
+each other. A player's store is held by one instance at a time and is loaded before `player-joined`.
+Keep anything about a player in their own store: it's what lets us export or delete their data when
+they ask.
 
 ## Client component
 
@@ -42,7 +46,7 @@ chooses what client components may use on their device.
 | Entities | 20 000, 100 000 | 5 000 local, 20 000 |
 | Messages per player per second | 60 each way, extra ones are dropped | 60 to the server |
 | Message size | 16 KiB | 16 KiB |
-| Storage | 10 MiB and 10 000 keys, 1 GiB | none |
+| Storage | 10 MiB and 10 000 keys, 1 GiB; per player 256 KiB, 4 MiB | none |
 | Log lines per second | 200, each up to 1 KiB | 50 |
 | Text field values | 1 KiB | |
 | Component file size | 32 MiB | 16 MiB |
