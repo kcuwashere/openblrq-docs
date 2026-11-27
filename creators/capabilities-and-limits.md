@@ -99,6 +99,11 @@ Each release states the memory and CPU per frame its client components need, in 
 settings. If your client component then goes over their limits, it's unloaded for that player. Those
 cases never count against your experience.
 
+Players can set memory from 16 to 128 MiB and CPU per frame from 5 M to 80 M. The client also keeps
+memory under half of what the computer had free when the client started, and players can't raise the
+time limit. A client component that runs past the time limit doesn't count against your experience
+either, since that depends on the player's computer.
+
 ## When a budget runs out
 
 On the server, the call that went over is stopped, players see a notice, and the instance shuts down.
