@@ -35,16 +35,19 @@ before the platform opens.
 
 When applications open you'll need:
 
-- an OpenBLRQ account at least 14 days old, with a passkey;
-- to be 18 or older, and to pass an identity check through our verification provider;
+- an OpenBLRQ account at least 14 days old, with a verified email and a passkey;
+- to be 18 or older, and to pass an identity check, which an admin does by hand during the closed
+  alpha;
 - to accept the [Creator Agreement](../policies/creator-agreement.md) and the
   [Content and Code Policy](../policies/content-and-code-policy.md).
 
 A member of staff reviews every application. If it's approved you can upload bundles for review. If
-it isn't, we'll tell you why, and you can apply again after 30 days.
+it isn't, we'll tell you why, and you can apply again after 30 days. The details are in
+[Applying and publishing](publishing.md).
 
 ## Publishing
 
-`obq publish` signs your bundle with your creator key and uploads it. Nothing you upload can run on
-OpenBLRQ until our staff have reviewed it and we've signed it. That applies to every version,
-including small fixes. See [How review works](review.md).
+`obq publish --upload` signs your bundle with your creator key and uploads it
+([Applying and publishing](publishing.md) has the steps). Nothing you upload can run on OpenBLRQ until
+our staff have reviewed it and we've signed it. That applies to every version, including small fixes.
+See [How review works](review.md).

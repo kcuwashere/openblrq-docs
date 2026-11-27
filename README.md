@@ -12,6 +12,7 @@ and none of them is in effect.
 ## For creators
 
 - [Getting started](creators/getting-started.md)
+- [Applying and publishing](creators/publishing.md)
 - [The manifest](creators/manifest.md)
 - [What your code can do, and the limits](creators/capabilities-and-limits.md)
 - [How review works](creators/review.md)
