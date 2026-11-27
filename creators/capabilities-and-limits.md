@@ -63,6 +63,14 @@ from a model (`shape.hull`) aren't available yet and return `invalid-argument`. 
 count as level geometry: characters stand on them, and players' clients know about them, so movement
 stays smooth.
 
+On a client, a UI tree can have 2 000 nodes and be 32 levels deep. Labels and buttons hold up to 1 KiB
+of text, text size is 6 to 128 pixels, gap and padding go up to 512 pixels, and widths and heights are
+0 to 100 percent of the parent. A client component can have 64 sounds playing at once. The field of
+view is 30 to 110 degrees, and `set-tint` takes an emissive strength from 0 to 16. Local entities take
+`.glb` models, UI images take `.png` or `.ktx2`, and sounds take `.ogg` or `.opus`; another file from
+your release returns `invalid-argument`, and a path that isn't in it returns `unknown-asset`. The `dt`
+passed to `frame` is never more than 0.25 seconds, even after a long stall.
+
 ## Paying for server time
 
 Your experience's server budget is a setting in the creator dashboard. It doesn't need review, and
