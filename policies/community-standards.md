@@ -3,6 +3,8 @@
 > Draft, not in effect. This hasn't been reviewed by a lawyer yet and will change before launch. The
 > company that operates OpenBLRQ, its address and the governing law will be added then.
 
+Version: draft-2026-11-26
+
 These apply to everyone: players, creators and our own staff. They cover experiences, chat, names,
 profiles and anything else people see on OpenBLRQ.
 

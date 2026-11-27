@@ -3,6 +3,8 @@
 > Draft, not in effect. This hasn't been reviewed by a lawyer yet and will change before launch. The
 > company that operates OpenBLRQ, its address and the governing law will be added then.
 
+Version: draft-2026-11-26
+
 ## How decisions are made
 
 Reports, automated flags and our own review all go into one queue handled by our staff. Automation

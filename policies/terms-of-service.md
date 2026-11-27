@@ -3,6 +3,8 @@
 > Draft, not in effect. This hasn't been reviewed by a lawyer yet and will change before launch. The
 > company that operates OpenBLRQ, its address and the governing law will be added then.
 
+Version: draft-2026-11-26
+
 These terms are the agreement between you and the operator of OpenBLRQ ("we", "us"). They apply when
 you create an account, download the client, play, or use any of our websites or services. If you build
 experiences, the [Creator Agreement](creator-agreement.md) applies as well.

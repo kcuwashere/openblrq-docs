@@ -3,6 +3,8 @@
 > Draft, not in effect. This hasn't been reviewed by a lawyer yet and will change before launch. The
 > company that operates OpenBLRQ, its address and the governing law will be added then.
 
+Version: draft-2026-11-26
+
 If you think something on OpenBLRQ infringes your copyright or trade mark, tell us and we'll look at
 it.
 

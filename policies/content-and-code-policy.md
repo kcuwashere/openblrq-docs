@@ -3,6 +3,8 @@
 > Draft, not in effect. This hasn't been reviewed by a lawyer yet and will change before launch. The
 > company that operates OpenBLRQ, its address and the governing law will be added then.
 
+Version: draft-2026-11-26
+
 This sets out what experiences may contain and how their code may behave. It's what review checks
 against. The technical limits are in
 [What your code can do](../creators/capabilities-and-limits.md).

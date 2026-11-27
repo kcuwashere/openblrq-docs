@@ -3,6 +3,8 @@
 > Draft, not in effect. This hasn't been reviewed by a lawyer yet and will change before launch. The
 > company that operates OpenBLRQ, its address and the governing law will be added then.
 
+Version: draft-2026-11-26
+
 This agreement is between you (the creator, or the studio you're accepting for) and the operator of
 OpenBLRQ. It adds to the [Terms of Service](terms-of-service.md), which still apply to you.
 
