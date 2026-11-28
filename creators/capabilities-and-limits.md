@@ -68,9 +68,28 @@ On a client, a UI tree can have 2 000 nodes and be 32 levels deep. Labels and bu
 of text, text size is 6 to 128 pixels, gap and padding go up to 512 pixels, and widths and heights are
 0 to 100 percent of the parent. A client component can have 64 sounds playing at once. The field of
 view is 30 to 110 degrees, and `set-tint` takes an emissive strength from 0 to 16. Local entities take
-`.glb` models, UI images take `.png` or `.ktx2`, and sounds take `.ogg` or `.opus`; another file from
-your release returns `invalid-argument`, and a path that isn't in it returns `unknown-asset`. The `dt`
+`.glb` models, UI images take `.png` or `.ktx2`, and sounds take `.ogg`; another file from your
+release returns `invalid-argument`, and a path that isn't in it returns `unknown-asset`. The `dt`
 passed to `frame` is never more than 0.25 seconds, even after a long stall.
+
+## Assets
+
+Review decodes every asset and writes it out again, and players download that copy, not your file.
+The pictures, geometry and sound stay the same; metadata doesn't come along. That means PNG text
+chunks, Ogg comments, names and extras in glTF files, KTX2 key/value data, most of a font's name
+table, and font hinting programs. Anything that fails to decode stops the bundle in the automated
+checks.
+
+- PNG images and textures can be at most 4096 × 4096. Animated PNG isn't supported.
+- KTX2 textures can be at most 4096 × 4096, with no 3D textures or texture arrays, and uncompressed,
+  Basis or Zstandard data. A reviewer looks at each one.
+- Models are binary glTF (`.glb`) with everything inside the file: one buffer and PNG images, no
+  outside files. They can use the extensions `KHR_materials_unlit`, `KHR_texture_transform` and
+  `KHR_materials_emissive_strength`, and have up to 10 000 nodes, 1 000 meshes, 1 000 materials,
+  256 textures, 256 animations and 2 000 000 vertices.
+- Sounds are Ogg Vorbis, one stream, mono or stereo, up to 48 kHz and 15 minutes. Opus isn't
+  accepted yet, because the client can't play it.
+- Fonts are a single TrueType or OpenType file. Font collections and WOFF aren't accepted.
 
 ## Paying for server time
 
