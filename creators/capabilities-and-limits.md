@@ -58,10 +58,11 @@ for more. The time limit can't go past 16 ms on the server because every player 
 for the tick.
 
 With `physics`, an instance can have 5 000 bodies and 20 000 colliders, at most 16 on one body, and
-make 1 000 ray casts per tick. Collider sizes and ray lengths are limited to 1 000 m. Convex hulls made
-from a model (`shape.hull`) aren't available yet and return `invalid-argument`. Bodies you make fixed
-count as level geometry: characters stand on them, and players' clients know about them, so movement
-stays smooth.
+make 1 000 ray casts per tick. Raising the body budget raises the collider budget with it, four
+colliders per body, up to 20 000 bodies and 80 000 colliders. Collider sizes and ray lengths are
+limited to 1 000 m. Convex hulls made from a model (`shape.hull`) aren't available yet and return
+`invalid-argument`. Bodies you make fixed count as level geometry: characters stand on them, and
+players' clients know about them, so movement stays smooth.
 
 On a client, a UI tree can have 2 000 nodes and be 32 levels deep. Labels and buttons hold up to 1 KiB
 of text, text size is 6 to 128 pixels, gap and padding go up to 512 pixels, and widths and heights are
